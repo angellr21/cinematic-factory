@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-retail-black: #020617;
+  --color-retail-cobalt: #2563eb;
+  --color-retail-cyan: #22d3ee;
+  --color-retail-neon: #06b6d4;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  @keyframes shimmer-slide {
+    to { transform: translate(calc(100cqw - 100%), 0); }
+  }
+  @keyframes spin-around {
+    0% { transform: translateZ(0) rotate(0); }
+    15%, 35% { transform: translateZ(0) rotate(90deg); }
+    65%, 85% { transform: translateZ(0) rotate(270deg); }
+    100% { transform: translateZ(0) rotate(360deg); }
+  }
+}
+
+:root {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+}
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  body {
+    background-color: var(--color-retail-black);
+    color: #f8fafc;
+    @apply antialiased;
+  }
+}
+
+/* Custom Tech Effects */
+.tech-glow {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.tech-border {
+  border-image: linear-gradient(to bottom, #2563eb, #22d3ee) 1;
+}
